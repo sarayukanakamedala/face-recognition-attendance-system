@@ -162,7 +162,7 @@
 
                         <label class="form-label">
 
-                            Student Name
+                            Staff Name
 
                         </label>
 
@@ -170,27 +170,27 @@
                             type="text"
                             name="name"
                             class="form-control"
-                            placeholder="Enter Student Name"
+                            placeholder="Enter Staff Name"
                             required
                         >
 
                     </div>
 
-                    <!-- ROLL NUMBER -->
+                    <!-- Employee ID -->
 
                     <div class="mb-4">
 
                         <label class="form-label">
 
-                            Roll Number
+                            Employee ID
 
                         </label>
 
                         <input
                             type="text"
-                            name="roll_number"
+                            Staff Onboaname="employee_id"rding
                             class="form-control"
-                            placeholder="Enter Roll Number"
+                            placeholder="Enter Employee ID"
                             required
                         >
 
@@ -418,7 +418,7 @@
                             class="btn btn-primary btn-lg btn-custom"
                         >
 
-                            Register Student
+                            Register Staff
 
                         </button>
 
@@ -522,14 +522,14 @@
     }
 
     // =========================
-    // IMAGE CAPTURE
+    // IMAGE STORAGE
     // =========================
 
-    let capturedImages = [];
+    let savedImages = [];
 
-    function captureImage(){
+    async function captureImage(){
 
-        if(capturedImages.length >= 5){
+        if(savedImages.length >= 5){
 
             alert(
                 "Maximum 5 Images Allowed!"
@@ -555,68 +555,98 @@
             240
         );
 
-        // COMPRESSED IMAGE
+        // CONVERT TO BLOB
 
-        const imageData = canvas.toDataURL(
-            "image/jpeg",
-            0.4
-        );
+        canvas.toBlob(async function(blob){
 
-        // ACCEPT / RETAKE
+            // ACCEPT / RETAKE
 
-        const accept = confirm(
-            "Accept this image?"
-        );
+            const accept = confirm(
+                "Accept this image?"
+            );
 
-        if(!accept){
+            if(!accept){
 
-            return;
-        }
+                return;
+            }
 
-        capturedImages.push(imageData);
+            // FORMDATA
 
-        // UPDATE COUNTER
+            const formData = new FormData();
 
-        document.getElementById("count")
-            .innerHTML = capturedImages.length;
+            formData.append(
+                "image",
+                blob,
+                "capture.jpg"
+            );
 
-        // PREVIEW
+            // SEND TO BACKEND
 
-        const img =
-            document.createElement("img");
+            const response = await fetch(
+                "/save_temp_image",
+                {
+                    method:"POST",
+                    body:formData
+                }
+            );
 
-        img.src = imageData;
+            const result = await response.json();
 
-        img.classList.add(
-            "preview-image"
-        );
+            // SAVE PATH
 
-        document.getElementById(
-            "previewContainer"
-        ).appendChild(img);
+            savedImages.push(
+                result.image_path
+            );
 
-        // SAVE TO INPUT
+            // UPDATE COUNTER
 
-        document.getElementById(
-            "captured_images"
-        ).value = JSON.stringify(
-            capturedImages
-        );
+            document.getElementById("count")
+                .innerHTML = savedImages.length;
+
+            // IMAGE PREVIEW
+
+            const imageURL =
+                URL.createObjectURL(blob);
+
+            const img =
+                document.createElement("img");
+
+            img.src = imageURL;
+
+            img.classList.add(
+                "preview-image"
+            );
+
+            document.getElementById(
+                "previewContainer"
+            ).appendChild(img);
+
+            // SAVE PATHS INTO INPUT
+
+            document.getElementById(
+                "captured_images"
+            ).value =
+                JSON.stringify(savedImages);
+
+        },
+        "image/jpeg",
+        0.4);
+
     }
 
     // =========================
-    // RETAKE
+    // RETAKE IMAGE
     // =========================
 
     function retakeImage(){
 
-        if(capturedImages.length > 0){
+        if(savedImages.length > 0){
 
-            capturedImages.pop();
+            savedImages.pop();
 
             document.getElementById("count")
                 .innerHTML =
-                    capturedImages.length;
+                    savedImages.length;
 
             const container =
                 document.getElementById(
@@ -631,21 +661,21 @@
                 "captured_images"
             ).value =
                 JSON.stringify(
-                    capturedImages
+                    savedImages
                 );
         }
     }
 
     // =========================
-    // VALIDATION
+    // FORM VALIDATION
     // =========================
 
     document.querySelector("form")
     .addEventListener("submit", function(e){
 
-        // MINIMUM 3 IMAGES
+        // MINIMUM IMAGES
 
-        if(capturedImages.length < 3){
+        if(savedImages.length < 3){
 
             e.preventDefault();
 

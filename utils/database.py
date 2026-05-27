@@ -3,35 +3,31 @@ from flask_sqlalchemy import SQLAlchemy
 DB = SQLAlchemy()
 
 # =========================
-# STUDENT TABLE
+# STAFF TABLE
 # =========================
 
-class Student(DB.Model):
+class Staff(DB.Model):
 
     id = DB.Column(DB.Integer, primary_key=True)
 
-    name = DB.Column(DB.String(100), nullable=False)
+    name = DB.Column(DB.String(100))
 
-    roll_number = DB.Column(
+    employee_id = DB.Column(
         DB.String(30),
-        unique=True,
-        nullable=False
+        unique=True
     )
 
     department = DB.Column(DB.String(50))
 
-    email = DB.Column(
-        DB.String(100),
-        unique=True
-    )
+    email = DB.Column(DB.String(100))
 
     phone = DB.Column(DB.String(20))
 
     phone_verified = DB.Column(
-    DB.Boolean,
-    default=False
+        DB.Boolean,
+        default=False
     )
-    
+
     email_verified = DB.Column(
         DB.Boolean,
         default=False
@@ -55,14 +51,14 @@ class Attendance(DB.Model):
 
     id = DB.Column(DB.Integer, primary_key=True)
 
-    roll_number = DB.Column(DB.String(30))
+    employee_id = DB.Column(DB.String(30))
 
     name = DB.Column(DB.String(100))
 
     date = DB.Column(DB.String(30))
 
     time = DB.Column(DB.String(30))
-
+    
 # =========================
 # ADMIN TABLE
 # =========================
