@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Attendance Dashboard</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background: linear-gradient(135deg,#0f172a,#1e293b,#111827);
+
+            min-height:100vh;
+
+            color:white;
+
+            overflow-x:hidden;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+
+            width:260px;
+
+            height:100vh;
+
+            position:fixed;
+
+            background:rgba(255,255,255,0.05);
+
+            backdrop-filter:blur(15px);
+
+            border-right:1px solid rgba(255,255,255,0.1);
+
+            padding:30px 20px;
+        }
+
+        .logo{
+
+            font-size:28px;
+
+            font-weight:700;
+
+            margin-bottom:50px;
+
+            color:#38bdf8;
+        }
+
+        .nav-link{
+
+            color:white;
+
+            padding:15px;
+
+            margin-bottom:15px;
+
+            border-radius:15px;
+
+            transition:0.3s;
+        }
+
+        .nav-link:hover{
+
+            background:#38bdf8;
+
+            transform:translateX(8px);
+        }
+
+        /* Main Content */
+
+        .main{
+
+            margin-left:280px;
+
+            padding:40px;
+        }
+
+        .top-title{
+
+            font-size:40px;
+
+            font-weight:700;
+        }
+
+        .subtitle{
+
+            color:#cbd5e1;
+
+            margin-bottom:40px;
+        }
+
+        /* Cards */
+
+        .card-box{
+
+            background:rgba(255,255,255,0.07);
+
+            border:1px solid rgba(255,255,255,0.1);
+
+            border-radius:25px;
+
+            padding:30px;
+
+            transition:0.3s;
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:0px 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-box:hover{
+
+            transform:translateY(-8px);
+
+            box-shadow:0px 10px 40px rgba(56,189,248,0.3);
+        }
+
+        .card-icon{
+
+            font-size:45px;
+
+            margin-bottom:20px;
+
+            color:#38bdf8;
+        }
+
+        .card-title{
+
+            font-size:22px;
+
+            font-weight:600;
+        }
+
+        .card-value{
+
+            font-size:35px;
+
+            font-weight:700;
+
+            margin-top:10px;
+        }
+
+        /* Buttons */
+
+        .action-btn{
+
+            border:none;
+
+            padding:14px 22px;
+
+            border-radius:15px;
+
+            color:white;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .btn-register{
+
+            background:#2563eb;
+        }
+
+        .btn-attendance{
+
+            background:#16a34a;
+        }
+
+        .btn-dashboard{
+
+            background:#d97706;
+        }
+
+        .action-btn:hover{
+
+            transform:scale(1.05);
+        }
+
+        /* Recognition Box */
+
+        .recognition-box{
+
+            background:rgba(255,255,255,0.07);
+
+            padding:30px;
+
+            border-radius:25px;
+
+            margin-top:40px;
+
+            backdrop-filter:blur(12px);
+        }
+
+        .live-dot{
+
+            width:14px;
+
+            height:14px;
+
+            background:#22c55e;
+
+            border-radius:50%;
+
+            display:inline-block;
+
+            animation:pulse 1s infinite;
+        }
+
+        @keyframes pulse{
+
+            0%{
+                transform:scale(1);
+                opacity:1;
+            }
+
+            50%{
+                transform:scale(1.5);
+                opacity:0.5;
+            }
+
+            100%{
+                transform:scale(1);
+                opacity:1;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        AI Attendance
+    </div>
+
+    <a href="/" class="nav-link d-block">
+        <i class="fa-solid fa-house me-2"></i>
+        Home
+    </a>
+
+    <a href="/register" class="nav-link d-block">
+        <i class="fa-solid fa-user-plus me-2"></i>
+        Register Student
+    </a>
+
+    <a href="/attendance" class="nav-link d-block">
+        <i class="fa-solid fa-camera me-2"></i>
+        Attendance
+    </a>
+
+    <a href="/dashboard" class="nav-link d-block">
+        <i class="fa-solid fa-chart-line me-2"></i>
+        Analytics
+    </a>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+
+    <h1 class="top-title">
+        AI Smart Attendance System
+    </h1>
+
+    <p class="subtitle">
+        Deep Learning + Face Recognition + Anti Spoofing
+    </p>
+
+    <!-- Stats Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card-box">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="card-title">
+                    Total Students
+                </div>
+
+                <div class="card-value">
+                    {{ total_students }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card-box">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div class="card-title">
+                    Present Today
+                </div>
+
+                <div class="card-value">
+                    {{ total_attendance }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card-box">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="card-title">
+                    Anti Spoofing
+                </div>
+
+                <div class="card-value">
+                    Active
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="mt-5">
+
+        <a href="/register">
+
+            <button class="action-btn btn-register me-3">
+                Register Student
+            </button>
+
+        </a>
+
+        <a href="/attendance">
+
+            <button class="action-btn btn-attendance me-3">
+                Start Attendance
+            </button>
+
+        </a>
+
+        <a href="/dashboard">
+
+            <button class="action-btn btn-dashboard">
+                View Dashboard
+            </button>
+
+        </a>
+
+    </div>
+
+    <!-- Live Recognition -->
+
+    <div class="recognition-box">
+
+        <h3>
+            <span class="live-dot"></span>
+            Live AI Recognition Engine
+        </h3>
+
+        <p class="mt-3 text-light">
+
+            Real-time deep learning facial verification system with
+            liveness detection and attendance automation.
+
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
